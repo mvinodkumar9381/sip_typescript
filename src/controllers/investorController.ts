@@ -1,6 +1,6 @@
 import { fetchAllInvestors, fetchInvestorAnalytics } from '../models/investorModel.js'
 import {insertInvestor,fetchInvestor,fetchHoldings,calculateNetworth} from '../models/investorModel.js'
-const signJWT = require('../utility/AuthManager.js')
+import {signJWT} from '../utility/AuthManager'
 import express,{Request,Response} from 'express'    
 
 export const invalidTokens: string[] = []

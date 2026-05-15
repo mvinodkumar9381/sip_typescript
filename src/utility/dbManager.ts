@@ -1,20 +1,24 @@
-import mysql from 'mysql2'
+import { Pool } from 'pg'
 
-const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'vinodkumar2004',
-    database: 'siptracker',
-    port : 3306
-})
-
-connection.connect((err: Error | null) => {
-
-    if (err) {
-        console.log(err)
-    } else {
-        console.log('MySQL Connected')
+const pool = new Pool({
+    host: 'aws-1-ap-south-1.pooler.supabase.com',
+    port: 6543,
+    user: 'postgres.vrzocmktrgntbuxeqzsv',
+    database: 'postgres',
+    password: 'V6Sgqr2Yw03dtyen',
+    ssl: {
+        rejectUnauthorized: false
     }
 })
 
-export default connection
+pool.connect()
+    .then(() => {
+        console.log('Supabase PostgreSQL Connected')
+    })
+    .catch((err: Error | null) => {
+        console.log(err)
+    })
+
+export default pool
+
+
